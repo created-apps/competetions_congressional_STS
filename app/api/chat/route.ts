@@ -9,14 +9,14 @@ import {
   tool,
   type UIMessage,
 } from "ai"
-import { createOpenAI } from "@ai-sdk/openai"
+import { createAnthropic } from "@ai-sdk/anthropic"
 import { z } from "zod"
 import { getSupabaseServer } from "@/lib/supabase/server"
 import { getCurrentUser } from "@/lib/auth/session"
 
-export const maxDuration = 30
+export const maxDuration = 60
 
-const DEFAULT_MODEL = "gpt-4o-mini"
+const DEFAULT_MODEL = "claude-sonnet-5-5"
 const MAX_HISTORY = 20
 
 type Attachment = { filename: string; text: string; truncated?: boolean }
@@ -129,9 +129,9 @@ export async function POST(req: Request) {
   const { messages = [], conversationId, attachment } = payload
   const hasAttachment = Boolean(attachment?.text && attachment.filename)
 
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.ANTHROPIC_API_KEY) {
     return staticMessageResponse(
-      "I can't answer yet because the `OPENAI_API_KEY` hasn't been set up. Add it in your project settings and I'll be ready to help.",
+      "I can't answer yet because the `ANTHROPIC_API_KEY` hasn't been set up. Add it in your project settings and I'll be ready to help.",
     )
   }
 
@@ -201,8 +201,8 @@ export async function POST(req: Request) {
     })
   }
 
-  const openai = createOpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  const model = openai(process.env.OPENAI_MODEL || DEFAULT_MODEL)
+  const anthropic = createAnthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+  const model = anthropic(process.env.ANTHROPIC_MODEL || DEFAULT_MODEL)
 
   const recentMessages = messages.slice(-MAX_HISTORY)
   const modelMessages = await convertToModelMessages(recentMessages)

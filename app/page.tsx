@@ -79,7 +79,7 @@ export default async function HomePage() {
               <Info />
               <AlertTitle>Almost ready to chat</AlertTitle>
               <AlertDescription>
-                Connect your Supabase database and add the OpenAI and Tavily keys in your project settings, then your
+                Connect your Supabase database and add the Anthropic and Tavily keys in your project settings, then your
                 coaches will appear here and be ready to talk. Here&apos;s a preview of who you&apos;ll meet.
               </AlertDescription>
             </Alert>

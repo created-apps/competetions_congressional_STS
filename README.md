@@ -4,14 +4,14 @@ AI mentors for high-school competitions. Chat with friendly coaches for the
 **Regeneron Science Talent Search** and the **Congressional App Challenge** —
 brainstorming, feedback, deadlines, and up-to-date answers via live web search.
 
-Built with Next.js 16 (App Router), the Vercel AI SDK, OpenAI, Supabase, and
+Built with Next.js 16 (App Router), the Vercel AI SDK, Anthropic Claude, Supabase, and
 Tailwind CSS.
 
 ## Prerequisites
 
 - Node.js 20+ and [pnpm](https://pnpm.io)
 - A [Supabase](https://supabase.com) project
-- An [OpenAI](https://platform.openai.com) API key
+- An [Anthropic](https://platform.claude.com) API key
 - (Optional) A [Tavily](https://tavily.com) API key for live web search
 
 ## Local setup
@@ -34,8 +34,8 @@ Tailwind CSS.
    | --- | --- | --- |
    | `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase project URL. |
    | `SUPABASE_SERVICE_ROLE_KEY` | Yes | **Server-only** service role key. Never expose to the client. |
-   | `OPENAI_API_KEY` | Yes | Used to generate coach replies. |
-   | `OPENAI_MODEL` | No | Defaults to `gpt-4o-mini`. |
+   | `ANTHROPIC_API_KEY` | Yes | Used to generate coach replies. |
+   | `ANTHROPIC_MODEL` | No | Defaults to `claude-sonnet-5-5`. |
    | `TAVILY_API_KEY` | No | Enables the `web_search` tool. Coaches work without it. |
 
 3. **Set up the database**
