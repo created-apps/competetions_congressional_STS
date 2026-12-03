@@ -2,7 +2,20 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowRight, Code2, FlaskConical, Sparkles } from "lucide-react"
+import {
+  ArrowRight,
+  Brain,
+  Code2,
+  Compass,
+  Film,
+  FlaskConical,
+  GraduationCap,
+  HeartHandshake,
+  Leaf,
+  Rocket,
+  Smartphone,
+  Sparkles,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Spinner } from "@/components/ui/spinner"
@@ -20,6 +33,46 @@ const THEMES: Record<string, { icon: typeof FlaskConical; className: string; tag
     className: "bg-code/15 text-code ring-1 ring-code/30",
     tag: "App building",
   },
+  technojudge: {
+    icon: Smartphone,
+    className: "bg-violet-500/12 text-violet-600 ring-1 ring-violet-500/25 dark:text-violet-400",
+    tag: "Tech judging",
+  },
+  "ymmc-judge-2026": {
+    icon: Film,
+    className: "bg-sky-500/12 text-sky-600 ring-1 ring-sky-500/25 dark:text-sky-400",
+    tag: "Multimedia judging",
+  },
+  "topss-judge-pro": {
+    icon: Brain,
+    className: "bg-fuchsia-500/12 text-fuchsia-600 ring-1 ring-fuchsia-500/25 dark:text-fuchsia-400",
+    tag: "Psychology judging",
+  },
+  "blueocean-gpt": {
+    icon: Compass,
+    className: "bg-cyan-500/12 text-cyan-600 ring-1 ring-cyan-500/25 dark:text-cyan-400",
+    tag: "Entrepreneurship",
+  },
+  "earthprize-gpt": {
+    icon: Leaf,
+    className: "bg-emerald-500/12 text-emerald-600 ring-1 ring-emerald-500/25 dark:text-emerald-400",
+    tag: "Sustainability",
+  },
+  "conrad-gpt": {
+    icon: Rocket,
+    className: "bg-orange-500/12 text-orange-600 ring-1 ring-orange-500/25 dark:text-orange-400",
+    tag: "Innovation",
+  },
+  "brown-gpt": {
+    icon: GraduationCap,
+    className: "bg-rose-500/12 text-rose-600 ring-1 ring-rose-500/25 dark:text-rose-400",
+    tag: "Admissions",
+  },
+  "ashoka-gpt": {
+    icon: HeartHandshake,
+    className: "bg-teal-500/12 text-teal-600 ring-1 ring-teal-500/25 dark:text-teal-400",
+    tag: "Social impact",
+  },
 }
 
 export function AssistantCard({ assistant }: { assistant: Assistant }) {
@@ -30,7 +83,7 @@ export function AssistantCard({ assistant }: { assistant: Assistant }) {
   const theme = THEMES[assistant.slug] ?? {
     icon: Sparkles,
     className: "bg-primary/12 text-primary ring-1 ring-primary/25",
-    tag: "Coach",
+    tag: "Assistant",
   }
   const Icon = theme.icon
 
@@ -57,10 +110,10 @@ export function AssistantCard({ assistant }: { assistant: Assistant }) {
     <Card className="group relative flex flex-col overflow-hidden border-border/70 transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
       <CardHeader>
         <div className="flex items-center gap-4">
-          <span className={cn("flex size-12 items-center justify-center rounded-2xl", theme.className)}>
+          <span className={cn("flex size-12 shrink-0 items-center justify-center rounded-2xl", theme.className)}>
             <Icon className="size-6" aria-hidden="true" />
           </span>
-          <div className="flex flex-col gap-1">
+          <div className="flex min-w-0 flex-col gap-1">
             <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{theme.tag}</span>
             <CardTitle className="font-heading text-xl leading-tight text-balance">{assistant.name}</CardTitle>
           </div>
