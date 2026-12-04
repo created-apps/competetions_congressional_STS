@@ -22,6 +22,10 @@ type Attachment = { filename: string; text: string; truncated: boolean; chars: n
 
 const ACCEPT = ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 
+function formatGreeting(name: string) {
+  return name.endsWith(" Coach") ? `Hi! I'm your ${name}.` : `Hi! I'm ${name}.`
+}
+
 export function ChatClient({ conversationId, assistant, conversations, initialMessages }: Props) {
   const [input, setInput] = useState("")
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -160,7 +164,7 @@ export function ChatClient({ conversationId, assistant, conversations, initialMe
             {isEmpty ? (
               <div className="flex flex-col items-center gap-3 pt-8 text-center">
                 <h2 className="font-heading text-2xl font-semibold text-balance">
-                  Hi! I&apos;m your {assistant.name.replace(" Coach", "")} coach.
+                  {formatGreeting(assistant.name)}
                 </h2>
                 <p className="max-w-md text-pretty text-muted-foreground">
                   Ask me anything, attach a PDF or Word doc for feedback, or tap a suggestion below to get started.
@@ -258,8 +262,8 @@ export function ChatClient({ conversationId, assistant, conversations, initialMe
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={onKeyDown}
                 rows={1}
-                placeholder="Message your coach…"
-                aria-label="Message your coach"
+                placeholder={`Message ${assistant.name}…`}
+                aria-label={`Message ${assistant.name}`}
                 className="max-h-40 min-h-10 resize-none border-0 bg-transparent px-2 py-2 shadow-none focus-visible:ring-0 dark:bg-transparent"
               />
               <Button
@@ -273,7 +277,7 @@ export function ChatClient({ conversationId, assistant, conversations, initialMe
               </Button>
             </form>
             <p className="mt-2 text-center text-xs text-muted-foreground">
-              Coaches can make mistakes — double-check important details like deadlines.
+              AI assistants can make mistakes — double-check important details like deadlines.
             </p>
           </div>
         </div>

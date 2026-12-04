@@ -47,31 +47,31 @@ export default async function HomePage() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-gradient-to-b from-primary/10 via-primary/5 to-transparent"
       />
 
-      <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-5 sm:px-6">
         <span className="truncate text-sm text-muted-foreground">
           Signed in as <span className="font-medium text-foreground">{user.email}</span>
         </span>
         <SignOutButton />
       </div>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
+      <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
         <header className="flex flex-col items-center gap-5 text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-4 py-1.5 text-sm font-medium text-muted-foreground backdrop-blur">
             <Sparkles className="size-4 text-primary" aria-hidden="true" />
-            Your AI competition mentors
+            Your AI competition mentors &amp; judges
           </span>
           <h1 className="max-w-2xl font-heading text-4xl font-bold leading-tight tracking-tight text-balance sm:text-5xl">
             Turn a big idea into a winning entry
           </h1>
           <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-            Pick a coach and start chatting. Ask anything — brainstorming, feedback, deadlines, or where to begin. Your
-            coach is patient, encouraging, and always up to date.
+            Pick an assistant and start chatting. Get brainstorming help, rubric-based judging, draft reviews, and
+            up-to-date answers.
           </p>
         </header>
 
-        <section className="mt-14" aria-labelledby="coaches-heading">
-          <h2 id="coaches-heading" className="sr-only">
-            Choose a coach
+        <section className="mt-14" aria-labelledby="assistants-heading">
+          <h2 id="assistants-heading" className="sr-only">
+            Choose an assistant
           </h2>
 
           {!configured ? (
@@ -80,12 +80,18 @@ export default async function HomePage() {
               <AlertTitle>Almost ready to chat</AlertTitle>
               <AlertDescription>
                 Connect your Supabase database and add the Anthropic and Tavily keys in your project settings, then your
-                coaches will appear here and be ready to talk. Here&apos;s a preview of who you&apos;ll meet.
+                assistants will appear here and be ready to talk. Here&apos;s a preview of who you&apos;ll meet.
               </AlertDescription>
             </Alert>
           ) : null}
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div
+            className={
+              configured && assistants.length > 2
+                ? "grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                : "grid gap-6 sm:grid-cols-2"
+            }
+          >
             {configured
               ? assistants.map((assistant) => <AssistantCard key={assistant.id} assistant={assistant} />)
               : PREVIEW.map((coach) => {
